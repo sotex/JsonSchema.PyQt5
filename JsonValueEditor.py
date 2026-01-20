@@ -363,9 +363,9 @@ class JsonValueEditor(QWidget):
         else:
             default_value_str = self.field_default_value_edit.lineEdit().text() if self.field_default_value_edit.isEditable() \
                 else self.field_default_value_edit.currentText()
-            example_value_str = "" if self.field_example_value_edit else self.field_example_value_edit.text()
-            min_value_str = "" if self.field_min_value_edit else self.field_min_value_edit.text()
-            max_value_str = "" if self.field_max_value_edit else self.field_max_value_edit.text()
+            example_value_str = self.field_example_value_edit.text() if self.field_example_value_edit.isEnabled() else ""
+            min_value_str = self.field_min_value_edit.text() if self.field_min_value_edit.isEnabled() else ""
+            max_value_str = self.field_max_value_edit.text() if self.field_max_value_edit.isEnabled() else ""
             format_value_str = self.field_format_edit.currentText()
 
             if len(default_value_str) > 0:
